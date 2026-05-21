@@ -1,0 +1,226 @@
+/* auth.css — Levitas Gaming login & signup pages */
+
+/* ── Layout ──────────────────────────────────────────────── */
+.auth-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: var(--bg-dark);
+  overflow: hidden;
+}
+
+.auth-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+.auth-bg .hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+
+.auth-wrap {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%; max-width: 460px;
+}
+
+/* ── Logo ────────────────────────────────────────────────── */
+.auth-logo {
+  font-size: 1.2rem; margin-bottom: 2rem;
+  display: block; text-align: center;
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+.auth-card {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem 2.2rem;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.5),
+    0 0 0 1px rgba(0,245,255,0.05),
+    0 0 60px rgba(0,245,255,0.04);
+  animation: fadeSlideDown 0.6s ease both;
+}
+
+.auth-card-header { margin-bottom: 2rem; text-align: center; }
+.auth-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.6rem; font-weight: 900;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.4rem;
+}
+.auth-sub { color: var(--text-muted); font-size: 0.88rem; }
+
+/* ── Alert ───────────────────────────────────────────────── */
+.auth-alert {
+  border-radius: 8px; padding: 0.85rem 1.1rem;
+  font-size: 0.85rem; margin-bottom: 1.4rem; line-height: 1.5;
+}
+.auth-alert--error {
+  background: rgba(255,80,80,0.08);
+  border: 1px solid rgba(255,80,80,0.3);
+  color: #ff8080;
+}
+.auth-alert--success {
+  background: rgba(0,245,255,0.06);
+  border: 1px solid rgba(0,245,255,0.25);
+  color: var(--cyan);
+}
+
+/* ── Form groups ─────────────────────────────────────────── */
+.form-group { margin-bottom: 1.3rem; }
+
+.form-label {
+  display: block; font-size: 0.8rem; font-weight: 600;
+  color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.5px;
+}
+.label-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 0.5rem;
+}
+.forgot-link {
+  font-size: 0.78rem; color: var(--cyan); text-decoration: none;
+  transition: opacity 0.2s;
+}
+.forgot-link:hover { opacity: 0.7; }
+
+/* ── Input wrapper ───────────────────────────────────────── */
+.input-wrap {
+  position: relative; display: flex; align-items: center;
+}
+.input-icon {
+  position: absolute; left: 0.9rem; font-size: 1rem;
+  pointer-events: none; z-index: 1;
+}
+.form-input {
+  width: 100%; padding: 0.78rem 2.8rem 0.78rem 2.7rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px; color: var(--text-primary);
+  font-size: 0.92rem; outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.form-input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(0,245,255,0.1);
+}
+.form-input::placeholder { color: var(--text-muted); }
+.form-input:autofill,
+.form-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #0d1120 inset;
+  -webkit-text-fill-color: var(--text-primary);
+}
+
+/* ── Toggle password button ──────────────────────────────── */
+.toggle-pw {
+  position: absolute; right: 0.75rem;
+  background: none; border: none; cursor: pointer;
+  font-size: 1rem; padding: 0.2rem;
+  color: var(--text-muted); transition: color 0.2s;
+  line-height: 1;
+}
+.toggle-pw:hover { color: var(--cyan); }
+
+/* ── Hint text ───────────────────────────────────────────── */
+.form-hint {
+  display: block; font-size: 0.73rem; color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+/* ── Strength meter ──────────────────────────────────────── */
+.strength-bar {
+  height: 4px; background: rgba(255,255,255,0.07);
+  border-radius: 2px; margin-top: 0.6rem; overflow: hidden;
+}
+.strength-fill {
+  height: 100%; width: 0%;
+  border-radius: 2px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+.strength-label {
+  display: block; font-size: 0.72rem; margin-top: 0.3rem;
+  font-weight: 600; transition: color 0.3s;
+}
+
+/* ── Checkbox ────────────────────────────────────────────── */
+.checkbox-row {
+  display: flex; align-items: center; gap: 0.65rem;
+  font-size: 0.84rem; color: var(--text-muted);
+  cursor: pointer; margin-bottom: 1.5rem;
+  user-select: none;
+}
+.checkbox-row input[type="checkbox"] { 
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+}
+.checkbox-custom {
+  width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0;
+  border: 1.5px solid var(--border); background: rgba(255,255,255,0.04);
+  transition: border-color 0.2s, background 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.checkbox-row input:checked + .checkbox-custom {
+  background: var(--cyan); border-color: var(--cyan);
+}
+.checkbox-row input:checked + .checkbox-custom::after {
+  content: '✓'; font-size: 0.75rem; color: #000; font-weight: 900;
+}
+.checkbox-row a { color: var(--cyan); text-decoration: none; }
+
+/* ── Submit button ───────────────────────────────────────── */
+.btn-auth {
+  width: 100%; padding: 0.9rem;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  border: none; border-radius: 10px;
+  color: #000; font-weight: 800; font-size: 1rem;
+  cursor: pointer; letter-spacing: 0.5px;
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  transition: all 0.3s ease;
+  position: relative; overflow: hidden;
+  box-shadow: 0 0 30px rgba(0,245,255,0.2);
+}
+.btn-auth::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--purple), var(--cyan));
+  opacity: 0; transition: opacity 0.35s;
+}
+.btn-auth > * { position: relative; z-index: 1; }
+.btn-auth:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px rgba(0,245,255,0.4);
+}
+.btn-auth:hover::before { opacity: 1; }
+.btn-arrow { font-size: 1.1rem; transition: transform 0.3s; }
+.btn-auth:hover .btn-arrow { transform: translateX(4px); }
+
+/* ── Footer switch link ──────────────────────────────────── */
+.auth-switch {
+  text-align: center; margin-top: 1.5rem;
+  font-size: 0.85rem; color: var(--text-muted);
+}
+.auth-switch a {
+  color: var(--cyan); text-decoration: none; font-weight: 600;
+  transition: opacity 0.2s;
+}
+.auth-switch a:hover { opacity: 0.75; }
+
+/* ── Divider ─────────────────────────────────────────────── */
+.auth-divider {
+  display: flex; align-items: center; gap: 1rem;
+  color: var(--text-muted); font-size: 0.78rem; margin: 1.4rem 0;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ── Match hint ──────────────────────────────────────────── */
+.match-hint { font-weight: 600; }

@@ -1,0 +1,102 @@
+/* products-page.css — Extra styles for products.php */
+
+/* ── Page header ────────────────────────────────────────── */
+.page-header {
+  padding: 7rem 5% 2rem;
+  text-align: center;
+  background: radial-gradient(ellipse at top, rgba(0,245,255,0.04) 0%, transparent 60%);
+  border-bottom: 1px solid var(--border);
+}
+.page-header-inner { max-width: 700px; margin: 0 auto; }
+
+/* ── Search form ─────────────────────────────────────────── */
+.search-form {
+  display: flex; gap: 0.75rem; justify-content: center;
+  flex-wrap: wrap; margin-top: 1.5rem;
+}
+.search-form input {
+  padding: 0.72rem 1.2rem; border-radius: 8px;
+  border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+  color: var(--text-primary); font-size: 0.92rem; width: 340px; max-width: 100%;
+  outline: none; transition: border-color 0.3s;
+}
+.search-form input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0,245,255,0.1); }
+
+/* ── Result count ────────────────────────────────────────── */
+.result-count {
+  text-align: center; font-size: 0.82rem; color: var(--text-muted);
+  margin: 1.2rem 0 0; letter-spacing: 0.5px;
+}
+
+/* ── Filter bar — link variant for PHP pages ─────────────── */
+.filter-bar {
+  display: flex; gap: 0.75rem; justify-content: center;
+  flex-wrap: wrap; padding: 1.5rem 5% 0;
+}
+.filter-btn {
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* ── Card accent borders ─────────────────────────────────── */
+.product-card.accent-cyan:hover   { border-color: rgba(0,245,255,0.5); }
+.product-card.accent-purple:hover { border-color: rgba(191,0,255,0.5); box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 40px rgba(191,0,255,0.25); }
+.product-card.accent-mixed:hover  { border-color: rgba(120,80,255,0.5); }
+
+/* ── Stock indicator ─────────────────────────────────────── */
+.card-stock {
+  font-size: 0.75rem; color: var(--text-muted);
+  margin-bottom: 1.2rem; letter-spacing: 0.3px;
+}
+.card-stock.stock-low { color: #ff8c42; font-weight: 600; }
+
+/* ── Out-of-stock overlay ────────────────────────────────── */
+.card-out-of-stock-overlay {
+  position: absolute; inset: 0;
+  background: rgba(6,8,16,0.7); display: flex;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(2px);
+}
+.card-out-of-stock-overlay span {
+  color: var(--text-muted); font-size: 0.85rem;
+  font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.15); padding: 0.4rem 1rem; border-radius: 4px;
+}
+
+/* ── Disabled buy button ─────────────────────────────────── */
+.btn-add.btn-disabled {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-muted); cursor: default;
+  border: 1px solid var(--border);
+}
+.btn-add.btn-disabled:hover { transform: none; box-shadow: none; }
+
+/* ── Card name link ──────────────────────────────────────── */
+.card-name-link {
+  text-decoration: none; color: inherit;
+  transition: color 0.25s;
+}
+.card-name-link:hover { color: var(--cyan); }
+
+/* ── Sold-out badge ──────────────────────────────────────── */
+.card-badge.badge-sold { background: #555; color: #ccc; }
+
+/* ── Empty state ─────────────────────────────────────────── */
+.products-empty {
+  text-align: center; padding: 5rem 2rem;
+  color: var(--text-muted); grid-column: 1 / -1;
+}
+.products-empty .empty-icon { font-size: 3rem; display: block; margin-bottom: 1rem; }
+.products-empty a { color: var(--cyan); text-decoration: none; }
+.products-empty a:hover { text-decoration: underline; }
+
+/* ── DB error banner ─────────────────────────────────────── */
+.alert-error {
+  background: rgba(255,80,80,0.08); border: 1px solid rgba(255,80,80,0.25);
+  color: #ff8080; border-radius: 8px; padding: 1rem 1.5rem;
+  margin: 1.5rem 5%; font-size: 0.88rem;
+}
+
+/* ── Main content padding ────────────────────────────────── */
+#main-content { padding-bottom: 5rem; }
+#main-content .products-grid { margin-top: 2rem; padding: 0 5%; max-width: 1400px; margin-left: auto; margin-right: auto; }
